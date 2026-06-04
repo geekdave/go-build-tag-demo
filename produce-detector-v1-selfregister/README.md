@@ -22,14 +22,23 @@ you import `_ "github.com/lib/pq"` and Postgres registers itself.
 | `sysinfo` | CPU cores/usage, RAM total/usage | `shirou/gopsutil/v3` |
 | `iss` | ISS latitude/longitude right now | stdlib only |
 
+## Build it
+
+```bash
+make          # builds all five binaries into bin/
+make detect-weather   # builds one
+make clean    # removes bin/
+```
+
 ## Run it
 
 ```bash
 # All four detectors (default main.go)
 go run .
 
-# To run only one: comment out the others in main.go, then:
-go run .
+# Or run a pre-built binary:
+./bin/detect-all
+./bin/detect-weather
 ```
 
 ## The limitation this pattern has vs. build tags
@@ -43,17 +52,13 @@ See v2 for the build tags approach.
 ## What to observe
 
 ```bash
-# Build the binary and check its size
-go build -o detect-all .
-ls -lh detect-all
-
-# Now comment out moon, sysinfo, and iss in main.go and rebuild
-go build -o detect-weather-only .
-ls -lh detect-weather-only
+# Build all binaries and compare sizes
+make
+ls -lh bin/
 
 # Inspect what symbols are compiled in
-go tool nm detect-all | grep -E "weather|moon|sysinfo|iss"
-go tool nm detect-weather-only | grep -E "weather|moon|sysinfo|iss"
+go tool nm bin/detect-all | grep -E "weather|moon|sysinfo|iss"
+go tool nm bin/detect-weather | grep -E "weather|moon|sysinfo|iss"
 ```
 
 The `go tool nm` output is the conceptual equivalent of a security scanner
