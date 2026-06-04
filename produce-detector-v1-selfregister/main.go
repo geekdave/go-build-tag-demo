@@ -15,8 +15,8 @@ import (
 	// In a library context (not a binary), callers do this in their own main.go.
 
 	_ "github.com/example/produce-detector/detector/apple"
-	// _ "github.com/example/produce-detector/detector/banana"
-	// _ "github.com/example/produce-detector/detector/carrot"
+	_ "github.com/example/produce-detector/detector/banana"
+	_ "github.com/example/produce-detector/detector/carrot"
 )
 
 // The blank import `_` means: "import this package for its side effects only."
