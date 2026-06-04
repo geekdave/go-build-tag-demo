@@ -21,6 +21,7 @@ you import `_ "github.com/lib/pq"` and Postgres registers itself.
 | `moon` | Current lunar phase | `IvanMenshykov/MoonPhase` |
 | `sysinfo` | CPU cores/usage, RAM total/usage | `shirou/gopsutil/v3` |
 | `iss` | ISS latitude/longitude right now | stdlib only |
+| `neo` | There is no spoon | `geekdave/go-neo` |
 
 ## Build it
 

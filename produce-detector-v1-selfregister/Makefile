@@ -5,14 +5,16 @@ BIN = bin
 	$(BIN)/detect-weather \
 	$(BIN)/detect-moon \
 	$(BIN)/detect-sysinfo \
-	$(BIN)/detect-iss
+	$(BIN)/detect-iss \
+	$(BIN)/detect-neo
 
 all: \
 	$(BIN)/detect-all \
 	$(BIN)/detect-weather \
 	$(BIN)/detect-moon \
 	$(BIN)/detect-sysinfo \
-	$(BIN)/detect-iss
+	$(BIN)/detect-iss \
+	$(BIN)/detect-neo
 
 $(BIN):
 	mkdir -p $@
@@ -31,6 +33,9 @@ $(BIN)/detect-sysinfo: | $(BIN)
 
 $(BIN)/detect-iss: | $(BIN)
 	go build -o $@ ./cmd/detect-iss/
+
+$(BIN)/detect-neo: | $(BIN)
+	go build -o $@ ./cmd/detect-neo/
 
 clean:
 	rm -rf $(BIN)
