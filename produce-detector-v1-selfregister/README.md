@@ -7,19 +7,28 @@ The core registry knows nothing about any specific detector.
 ## The key insight
 
 The `detector` package defines the interface and registry.
-The `apple`, `banana`, and `carrot` packages each call `detector.Register()` in their `init()`.
+The `weather`, `moon`, `sysinfo`, and `iss` packages each call `detector.Register()` in their `init()`.
 `main.go` controls which detectors are active by choosing which packages to import (using `_`).
 
 This is the same pattern Go's `database/sql` uses for drivers:
 you import `_ "github.com/lib/pq"` and Postgres registers itself.
 
+## The detectors
+
+| Package | What it observes | Dependencies |
+|---------|-----------------|--------------|
+| `weather` | Current conditions via wttr.in (IP-geolocated) | stdlib only |
+| `moon` | Current lunar phase | `IvanMenshykov/MoonPhase` |
+| `sysinfo` | CPU cores/usage, RAM total/usage | `shirou/gopsutil/v3` |
+| `iss` | ISS latitude/longitude right now | stdlib only |
+
 ## Run it
 
 ```bash
-# All three detectors (default main.go)
+# All four detectors (default main.go)
 go run .
 
-# To simulate "only apple": comment out banana and carrot imports in main.go, then:
+# To run only one: comment out the others in main.go, then:
 go run .
 ```
 
@@ -38,15 +47,19 @@ See v2 for the build tags approach.
 go build -o detect-all .
 ls -lh detect-all
 
-# Now comment out banana and carrot in main.go and rebuild
-go build -o detect-apple-only .
-ls -lh detect-apple-only
+# Now comment out moon, sysinfo, and iss in main.go and rebuild
+go build -o detect-weather-only .
+ls -lh detect-weather-only
 
-# Inspect what symbols are compiled in (look for banana/carrot)
-go tool nm detect-all | grep -E "apple|banana|carrot"
-go tool nm detect-apple-only | grep -E "apple|banana|carrot"
+# Inspect what symbols are compiled in
+go tool nm detect-all | grep -E "weather|moon|sysinfo|iss"
+go tool nm detect-weather-only | grep -E "weather|moon|sysinfo|iss"
 ```
 
 The `go tool nm` output is the conceptual equivalent of a security scanner
 finding dependencies in your binary — it shows you exactly what's compiled in,
 whether or not it's ever called.
+
+The size difference is dramatic: `gopsutil` alone brings in platform-specific
+OS introspection code; `MoonPhase` adds astronomical calculation tables.
+None of that is present in the weather-only binary.
